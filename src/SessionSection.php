@@ -105,10 +105,6 @@ class SessionSection extends \Nette\Http\SessionSection
 	 */
 	public function set(string $name, mixed $value, ?string $expire = null): void
 	{
-
-		\Testbench\IJVoLog::log('Kdyby-fake-session: SessionSection.php - set() - $name', $name);
-		\Testbench\IJVoLog::log('Kdyby-fake-session: SessionSection.php - set() - $value', $value);
-
 		$this->data[$name] = $value;
 	}
 
@@ -131,9 +127,6 @@ class SessionSection extends \Nette\Http\SessionSection
 		} else {
 			$result = $this->data[$name];
 		}
-
-		\Testbench\IJVoLog::log('Kdyby-fake-session: SessionSection.php - get() - $name', $name);
-		\Testbench\IJVoLog::log('Kdyby-fake-session: SessionSection.php - get() - $result', $result);
 
 		return $result;
 	}
