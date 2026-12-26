@@ -249,7 +249,7 @@ class Session extends \Nette\Http\Session
 	}
 
 
-	public function setCookieParameters(string $path, ?string $domain = NULL, ?bool $secure = NULL, ?string $sameSite = NULL): static
+	public function setCookieParameters(string $path, ?string $domain = NULL, ?bool $secure = NULL, \Nette\Http\SameSite|string|null $sameSite = NULL): static
 	{
 		$this->originalSession->setCookieParameters($path, $domain, $secure, $sameSite);
 		return $this;
